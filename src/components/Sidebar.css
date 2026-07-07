@@ -1,0 +1,37 @@
+.sidebar {
+    width: 240px;
+    height: calc(100vh - 70px);
+    background-color: #1e293b;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.sidebar-title {
+    color: white;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.menu-item {
+    text-decoration: none;
+    color: white;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.menu-item:hover {
+    background-color: #334155;
+}
+
+.logout {
+    margin-top: auto;
+    background-color: #dc2626;
+    text-align: center;
+}
+
+.logout:hover {
+    background-color: #b91c1c;
+}
