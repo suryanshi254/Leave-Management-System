@@ -11,6 +11,7 @@ import LeaveHistory from "../pages/Employee/LeaveHistory";
 // Manager Pages
 import ManagerDashboard from "../pages/Manager/Dashboard";
 import TeamCalendar from "../pages/Manager/TeamCalendar";
+import Approvals from "../pages/Manager/Approvals";
 
 // HR Pages
 import HRDashboard from "../pages/HR/Dashboard";
@@ -51,6 +52,10 @@ function AppRoutes() {
         <Route
           path="/manager/team-calendar"
           element={<TeamCalendar />}
+        />
+        <Route
+          path="/manager/approvals"
+          element={<Approvals />}
         />
 
         {/* HR Routes */}

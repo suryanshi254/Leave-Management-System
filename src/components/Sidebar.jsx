@@ -22,6 +22,9 @@ function Sidebar() {
       <Link to="/manager/team-calendar" className="menu-item">
         Team Calendar
       </Link>
+      <Link to="/manager/approvals" className="menu-item">
+      Approvals
+      </Link>
 
       <Link to="/hr/reports" className="menu-item">
         Reports

@@ -1,0 +1,87 @@
+
+.calendar-container{
+
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 2px 10px rgba(0,0,0,.1);
+
+}
+
+.calendar-header{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+
+}
+
+.calendar-btn{
+
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:10px 18px;
+    border-radius:8px;
+    cursor:pointer;
+
+}
+
+.calendar-btn:hover{
+
+    background:#1d4ed8;
+
+}
+
+.calendar-table{
+
+    width:100%;
+    border-collapse:collapse;
+
+}
+
+.calendar-table th{
+
+    background:#2563eb;
+    color:white;
+    padding:14px;
+
+}
+
+.calendar-table td{
+
+    padding:14px;
+    text-align:center;
+    border-bottom:1px solid #ddd;
+
+}
+
+.calendar-table tr:hover{
+
+    background:#f8f9fa;
+
+}
+
+.status{
+
+    padding:6px 14px;
+    border-radius:20px;
+    font-size:14px;
+    font-weight:bold;
+
+}
+
+.approved{
+
+    background:#d1fae5;
+    color:#065f46;
+
+}
+
+.pending{
+
+    background:#fef3c7;
+    color:#92400e;
+
+}

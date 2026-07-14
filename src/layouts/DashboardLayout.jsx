@@ -1,22 +1,26 @@
 import Navbar from "../components/Navbar";
 import Sidebar from "../components/Sidebar";
-function DashboardLayout({children}){
-    return(
-        <div>
-            <Navbar/>
-            <div
-                style={{display:"flex",}}
-            >
-                <Sidebar/>
-                <div style={{
-                    flex: 1,
-                    padding: "20px",
-                    }}
-                >
-                    {children}
-                </div>
-            </div>
-        </div>
-    );
+
+import "./DashboardLayout.css";
+
+function DashboardLayout({ children }) {
+  return (
+    <div className="dashboard-container">
+
+      <Navbar />
+
+      <div className="dashboard-body">
+
+        <Sidebar />
+
+        <main className="dashboard-content">
+          {children}
+        </main>
+
+      </div>
+
+    </div>
+  );
 }
+
 export default DashboardLayout;

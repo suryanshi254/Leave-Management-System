@@ -1,0 +1,89 @@
+.approval-container{
+
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 2px 10px rgba(0,0,0,.1);
+
+}
+
+.approval-container h1{
+
+    margin-bottom:25px;
+
+}
+
+.approval-table{
+
+    width:100%;
+    border-collapse:collapse;
+
+}
+
+.approval-table th{
+
+    background:#2563eb;
+    color:white;
+    padding:14px;
+
+}
+
+.approval-table td{
+
+    padding:14px;
+    border-bottom:1px solid #ddd;
+    text-align:center;
+
+}
+
+.approval-table tr:hover{
+
+    background:#f8f9fa;
+
+}
+
+.pending-status{
+
+    background:#FEF3C7;
+    color:#92400E;
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:14px;
+    font-weight:600;
+
+}
+
+.approve-btn{
+
+    background:#16A34A;
+    color:white;
+    border:none;
+    padding:8px 15px;
+    border-radius:6px;
+    cursor:pointer;
+    margin-right:8px;
+
+}
+
+.approve-btn:hover{
+
+    background:#15803D;
+
+}
+
+.reject-btn{
+
+    background:#DC2626;
+    color:white;
+    border:none;
+    padding:8px 15px;
+    border-radius:6px;
+    cursor:pointer;
+
+}
+
+.reject-btn:hover{
+
+    background:#B91C1C;
+
+}

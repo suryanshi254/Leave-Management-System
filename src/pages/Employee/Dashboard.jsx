@@ -1,37 +1,40 @@
+
 import DashboardLayout from "../../layouts/DashboardLayout";
 import StatCard from "../../components/StatCard";
-function EmployeeDashboard(){
-    return (
-        <DashboardLayout>
-            <h1>Employee Dashboard</h1>
-            <p>Welcome</p>
-            <div
-                style={{
-                    display: "flex",
-                    gap: "20px",
-                    marginTop: "20px"
-                }}
-            >
-                <StatCard
-                title ="Leave Balance " 
-                value =" 6 days"/>
-                <StatCard
-                title ="Pending Request " 
-                value ="2"/>
-                <StatCard
-                title ="Approved Request " 
-                value =" 5"/>
-            </div>
-            <h2 style={{ marginTop: "40px" }}>
-                Recent Leave Requests
-            </h2>
-             <table
-                style={{
-                width: "100%",
-                borderCollapse: "collapse",
-                marginTop: "20px",
-            }}
-      >
+
+import "./Dashboard.css";
+
+function EmployeeDashboard() {
+  return (
+    <DashboardLayout>
+      <h1 className="dashboard-title">
+        Employee Dashboard
+      </h1>
+
+      <p className="dashboard-subtitle">
+        Welcome, Suryanshi
+      </p>
+
+      <div className="cards">
+        <StatCard
+          title="Leave Balance"
+          value="6 Days"
+        />
+
+        <StatCard
+          title="Pending Requests"
+          value="2"
+        />
+
+        <StatCard
+          title="Approved Leaves"
+          value="5"
+        />
+      </div>
+
+      <h2>Recent Leave Requests</h2>
+
+      <table className="leave-table">
         <thead>
           <tr>
             <th>Date</th>
@@ -58,10 +61,11 @@ function EmployeeDashboard(){
         </tbody>
       </table>
 
-      <div style={{ marginTop: "30px" }}>
-        <button>Apply Leave</button>
-      </div>
-        </DashboardLayout>
-    );
+      <button className="apply-btn">
+        Apply Leave
+      </button>
+    </DashboardLayout>
+  );
 }
+
 export default EmployeeDashboard;
