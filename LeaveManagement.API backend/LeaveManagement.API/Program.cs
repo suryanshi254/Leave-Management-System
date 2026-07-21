@@ -1,4 +1,6 @@
-
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
+using System.Text;
 using LeaveManagement.API.Data;
 using Microsoft.EntityFrameworkCore;
 using LeaveManagement.API.Repositories.Interfaces;
@@ -15,6 +17,29 @@ builder.Services.AddScoped<IUserService, UserService>();
 
 //AddScope is a dependency Injection - When someone asks for an IUserRepository, ASP.NET creates a UserRepository and provides it automatically.
 builder.Services.AddScoped<IUserRepository, UserRepository>();
+//Register JwtTokenService in Dependency Injection
+builder.Services.AddScoped<IJwtTokenService, JwtTokenService>();
+builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(options =>
+    {
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuer = true,
+            ValidateAudience = true,
+            ValidateLifetime = true,
+            ValidateIssuerSigningKey = true,
+
+            ValidIssuer = builder.Configuration["Jwt:Issuer"],
+            ValidAudience = builder.Configuration["Jwt:Audience"],
+
+            IssuerSigningKey = new SymmetricSecurityKey(
+                Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]!)
+            )
+        };
+    });
+
+builder.Services.AddAuthorization();
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
@@ -29,5 +54,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+//Authentication middleware
+app.UseAuthentication();
+app.UseAuthorization();
 app.MapControllers();
 app.Run();

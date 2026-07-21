@@ -76,5 +76,11 @@ namespace LeaveManagement.API.Repositories.Implementations
 
             return existingUser;
         }
+        public async Task<User?> GetByEmailAsync(string email)
+        {
+            return await dbContext.Users
+                .Include(u => u.Role)
+                .FirstOrDefaultAsync(u => u.Email == email);
+        }
     }
 }

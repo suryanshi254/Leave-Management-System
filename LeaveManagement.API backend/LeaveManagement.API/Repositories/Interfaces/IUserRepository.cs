@@ -1,4 +1,5 @@
 ﻿using LeaveManagement.API.Models.Domain;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -16,5 +17,7 @@ namespace LeaveManagement.API.Repositories.Interfaces
         Task<User?> UpdateAsync(Guid id, User user);
 
         Task<User?> DeleteAsync(Guid id);
+        Task<User?> GetByEmailAsync(string email);
+        
     }
 }
