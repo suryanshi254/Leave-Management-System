@@ -2,11 +2,13 @@
 using LeaveManagement.API.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization;
 
 namespace LeaveManagement.API.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
+    //[Authorize]
     public class UsersController : ControllerBase
     {
         private readonly IUserService userService;
@@ -17,6 +19,7 @@ namespace LeaveManagement.API.Controllers
         }
 
         // GET: api/users
+        [Authorize(Roles = "HR,Manager")]
         [HttpGet]
         public async Task<IActionResult> GetAllUsers()
         {
@@ -25,6 +28,7 @@ namespace LeaveManagement.API.Controllers
             return Ok(users);
         }
         // GET: api/users/{id}
+        [Authorize(Roles = "HR,Manager,Employee")]
         [HttpGet("{id:guid}")]
         public async Task<IActionResult> GetUserById(Guid id)
         {
@@ -38,6 +42,7 @@ namespace LeaveManagement.API.Controllers
             return Ok(user);
         }
         // POST: api/users
+        [Authorize(Roles = "HR")]
         [HttpPost]
         public async Task<IActionResult> CreateUser(CreateUserRequestDto request)
         {
@@ -49,6 +54,7 @@ namespace LeaveManagement.API.Controllers
                 user);
         }
         // PUT: api/users/{id}
+        [Authorize(Roles = "HR")]
         [HttpPut("{id:guid}")]
         public async Task<IActionResult> UpdateUser(Guid id, UpdateUserRequestDto request)
         {
@@ -61,6 +67,7 @@ namespace LeaveManagement.API.Controllers
 
             return Ok(user);
         }
+        [Authorize(Roles = "HR")]
         [HttpDelete("{id:guid}")]
         public async Task<IActionResult> DeleteUser(Guid id)
         {
