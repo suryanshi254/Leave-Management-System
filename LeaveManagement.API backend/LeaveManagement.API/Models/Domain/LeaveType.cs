@@ -11,7 +11,8 @@ namespace LeaveManagement.API.Models.Domain
         [MaxLength(50)]
         public string Name { get; set; } = string.Empty;
 
-        // Navigation Property
+        // Navigation Propert
+        //One LeaveType can have many LeaveRequests
         public ICollection<LeaveRequest> LeaveRequests { get; set; } = new List<LeaveRequest>();
     }
 }

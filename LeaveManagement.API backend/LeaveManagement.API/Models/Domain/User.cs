@@ -11,5 +11,6 @@
         public bool IsActive { get; set; } = true;
         //one to many requests
         public ICollection<LeaveRequest> LeaveRequests { get; set; } = new List<LeaveRequest>();
+        
     }
 }

@@ -22,7 +22,6 @@
     <Folder Include="Mappings\" />
     <Folder Include="Authentication\" />
     <Folder Include="Middleware\" />
-    <Folder Include="Repositories\" />
   </ItemGroup>
 
 </Project>
