@@ -49,5 +49,14 @@ namespace LeaveManagement.API.Repositories
             dbContext.LeaveBalances.Update(leaveBalance);
             await dbContext.SaveChangesAsync();
         }
+        public async Task<List<LeaveRequest>> GetApprovedLeavesAsync()
+        {
+            return await dbContext.LeaveRequests
+                .Include(l => l.User)
+                .Include(l => l.LeaveType)
+                .Where(l => l.Status == "Approved")
+                .OrderBy(l => l.StartDate)
+                .ToListAsync();
+        }
     }
 }

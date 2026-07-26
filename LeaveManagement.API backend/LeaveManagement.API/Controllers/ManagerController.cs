@@ -47,9 +47,7 @@ namespace LeaveManagement.API.Controllers
         }
 
         [HttpPut("{requestId:guid}/Reject")]
-        public async Task<IActionResult> RejectLeave(
-            Guid requestId,
-            ApproveLeaveDto dto)
+        public async Task<IActionResult> RejectLeave(Guid requestId, ApproveLeaveDto dto)
         {
             var managerId = Guid.Parse(
                 User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
@@ -65,6 +63,14 @@ namespace LeaveManagement.API.Controllers
             }
 
             return Ok("Leave rejected successfully.");
+        }
+        [HttpGet("TeamCalendar")]
+        public async Task<IActionResult> GetTeamCalendar()
+        {
+            var calendar = await managerService.GetTeamCalendarAsync();
+
+            return Ok(calendar);
+
         }
     }
 }

@@ -7,20 +7,18 @@ namespace LeaveManagement.API.Models.Domain
         [Key]
         public Guid PolicyId { get; set; }
 
-        public int AnnualQuota { get; set; }
+        public int AnnualLeaves { get; set; }
 
-        public int Quarter1Quota { get; set; }
+        public int Quarter1Leaves { get; set; }
 
-        public int Quarter2Quota { get; set; }
+        public int Quarter2Leaves { get; set; }
 
-        public int Quarter3Quota { get; set; }
+        public int Quarter3Leaves { get; set; }
 
-        public int Quarter4Quota { get; set; }
+        public int Quarter4Leaves { get; set; }
 
-        public bool AllowAdvanceLeave { get; set; }
+        public bool HalfDayAllowed { get; set; }
 
-        public bool CarryForwardAllowed { get; set; }
-
-        public int MinimumLeaveDays { get; set; }
+        public bool IsActive { get; set; }
     }
 }

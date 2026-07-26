@@ -98,33 +98,30 @@ namespace LeaveManagement.API.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<bool>("AllowAdvanceLeave")
+                    b.Property<int>("AnnualLeaves")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("HalfDayAllowed")
                         .HasColumnType("bit");
 
-                    b.Property<int>("AnnualQuota")
-                        .HasColumnType("int");
-
-                    b.Property<bool>("CarryForwardAllowed")
+                    b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 
-                    b.Property<int>("MinimumLeaveDays")
+                    b.Property<int>("Quarter1Leaves")
                         .HasColumnType("int");
 
-                    b.Property<int>("Quarter1Quota")
+                    b.Property<int>("Quarter2Leaves")
                         .HasColumnType("int");
 
-                    b.Property<int>("Quarter2Quota")
+                    b.Property<int>("Quarter3Leaves")
                         .HasColumnType("int");
 
-                    b.Property<int>("Quarter3Quota")
-                        .HasColumnType("int");
-
-                    b.Property<int>("Quarter4Quota")
+                    b.Property<int>("Quarter4Leaves")
                         .HasColumnType("int");
 
                     b.HasKey("PolicyId");
 
-                    b.ToTable("LeavePolicies");
+                    b.ToTable("LeavePolicy");
                 });
 
             modelBuilder.Entity("LeaveManagement.API.Models.Domain.LeaveRequest", b =>

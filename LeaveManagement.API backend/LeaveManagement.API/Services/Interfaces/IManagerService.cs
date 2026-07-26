@@ -11,9 +11,7 @@ namespace LeaveManagement.API.Services.Interfaces
             Guid managerId,
             ApproveLeaveDto dto);
 
-        Task<bool> RejectLeaveAsync(
-            Guid requestId,
-            Guid managerId,
-            ApproveLeaveDto dto);
+        Task<bool> RejectLeaveAsync(Guid requestId, Guid managerId, ApproveLeaveDto dto);
+        Task<List<TeamCalendarDto>> GetTeamCalendarAsync();
     }
 }

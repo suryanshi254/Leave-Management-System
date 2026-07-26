@@ -17,5 +17,6 @@ namespace LeaveManagement.API.Data
         public DbSet<LeaveBalance> LeaveBalances { get; set; }
         public DbSet<HolidayCalendar> HolidayCalendars { get; set; }
         public DbSet<LeaveAuditLog> LeaveAuditLogs { get; set; }
+        public DbSet<LeavePolicy> LeavePolicy { get; set; }
     }
 }

@@ -19,8 +19,10 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>options.UseSqlServ
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<ILeaveService, LeaveService>();
 builder.Services.AddScoped<IManagerService, ManagerService>();
+builder.Services.AddScoped<IHRService, HRService>();
 builder.Services.AddScoped<ILeaveRepository, LeaveRepository>();
 builder.Services.AddScoped<IManagerRepository, ManagerRepository>();
+builder.Services.AddScoped<IHRRepository, HRRepository>();
 //AddScope is a dependency Injection - When someone asks for an IUserRepository, ASP.NET creates a UserRepository and provides it automatically.
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 //Register JwtTokenService in Dependency Injection

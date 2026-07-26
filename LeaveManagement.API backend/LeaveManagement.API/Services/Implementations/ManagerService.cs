@@ -101,5 +101,19 @@ namespace LeaveManagement.API.Services
 
             return true;
         }
+        public async Task<List<TeamCalendarDto>> GetTeamCalendarAsync()
+        {
+            var leaves = await managerRepository.GetApprovedLeavesAsync();
+
+            return leaves.Select(l => new TeamCalendarDto
+            {
+                EmployeeName = l.User.Name,
+                LeaveType = l.LeaveType.Name,
+                StartDate = l.StartDate,
+                EndDate = l.EndDate,
+                Status = l.Status
+            }).ToList();
+
+        }
     }
 }

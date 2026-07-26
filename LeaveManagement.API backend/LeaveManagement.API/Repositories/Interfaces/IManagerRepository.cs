@@ -16,5 +16,6 @@ namespace LeaveManagement.API.Repositories.Interfaces
         Task UpdateLeaveRequestAsync(LeaveRequest leaveRequest);
 
         Task UpdateLeaveBalanceAsync(LeaveBalance leaveBalance);
+        Task<List<LeaveRequest>> GetApprovedLeavesAsync();
     }
 }
