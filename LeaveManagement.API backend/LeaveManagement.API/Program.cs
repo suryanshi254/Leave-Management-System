@@ -17,13 +17,15 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 builder.Services.AddDbContext<ApplicationDbContext>(options =>options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<ILeaveService, LeaveService>();
+builder.Services.AddScoped<IManagerService, ManagerService>();
+builder.Services.AddScoped<ILeaveRepository, LeaveRepository>();
+builder.Services.AddScoped<IManagerRepository, ManagerRepository>();
 //AddScope is a dependency Injection - When someone asks for an IUserRepository, ASP.NET creates a UserRepository and provides it automatically.
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 //Register JwtTokenService in Dependency Injection
 builder.Services.AddScoped<IJwtTokenService, JwtTokenService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
-builder.Services.AddScoped<ILeaveRepository, LeaveRepository>();
-builder.Services.AddScoped<ILeaveService, LeaveService>();
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {

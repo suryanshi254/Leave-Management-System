@@ -2,5 +2,6 @@
 {
     public class ApproveLeaveDto
     {
+        public string Remarks { get; set; } = string.Empty;
     }
 }
