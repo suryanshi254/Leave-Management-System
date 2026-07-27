@@ -1,37 +1,30 @@
+import { useEffect, useState } from "react";
 import DashboardLayout from "../../layouts/DashboardLayout";
+import { getTeamCalendar } from "../../services/managerService";
 import "./TeamCalendar.css";
 
 function TeamCalendar() {
 
-    const leaveCalendar = [
-        {
-            id: 1,
-            employee: "Rahul Sharma",
-            department: "Engineering",
-            leaveType: "Casual",
-            from: "10 Jul 2026",
-            to: "12 Jul 2026",
-            status: "Approved"
-        },
-        {
-            id: 2,
-            employee: "Anjali Singh",
-            department: "HR",
-            leaveType: "Sick",
-            from: "15 Jul 2026",
-            to: "15 Jul 2026",
-            status: "Pending"
-        },
-        {
-            id: 3,
-            employee: "Vikas Kumar",
-            department: "Finance",
-            leaveType: "Annual",
-            from: "20 Jul 2026",
-            to: "22 Jul 2026",
-            status: "Approved"
+    const [leaveCalendar, setLeaveCalendar] = useState([]);
+    const [loading, setLoading] = useState(true);
+
+    const fetchCalendar = async () => {
+        try {
+            const data = await getTeamCalendar();
+            setLeaveCalendar(data);
         }
-    ];
+        catch (error) {
+            console.error(error);
+            alert("Unable to load team calendar.");
+        }
+        finally {
+            setLoading(false);
+        }
+    };
+
+    useEffect(() => {
+        fetchCalendar();
+    }, []);
 
     return (
 
@@ -43,69 +36,79 @@ function TeamCalendar() {
 
                     <h1>Team Leave Calendar</h1>
 
-                    <button className="calendar-btn">
-                        Export Calendar
-                    </button>
-
                 </div>
 
-                <table className="calendar-table">
+                {loading ? (
+                    <p>Loading...</p>
+                ) : (
 
-                    <thead>
+                    <table className="calendar-table">
 
-                        <tr>
+                        <thead>
 
-                            <th>Employee</th>
-                            <th>Department</th>
-                            <th>Leave Type</th>
-                            <th>From</th>
-                            <th>To</th>
-                            <th>Status</th>
+                            <tr>
 
-                        </tr>
-
-                    </thead>
-
-                    <tbody>
-
-                        {leaveCalendar.map((leave) => (
-
-                            <tr key={leave.id}>
-
-                                <td>{leave.employee}</td>
-
-                                <td>{leave.department}</td>
-
-                                <td>{leave.leaveType}</td>
-
-                                <td>{leave.from}</td>
-
-                                <td>{leave.to}</td>
-
-                                <td>
-
-                                    <span
-                                        className={`status ${leave.status.toLowerCase()}`}
-                                    >
-                                        {leave.status}
-                                    </span>
-
-                                </td>
+                                <th>Employee</th>
+                                <th>Leave Type</th>
+                                <th>From</th>
+                                <th>To</th>
+                                <th>Status</th>
 
                             </tr>
 
-                        ))}
+                        </thead>
 
-                    </tbody>
+                        <tbody>
 
-                </table>
+                            {leaveCalendar.length === 0 ? (
+
+                                <tr>
+                                    <td colSpan="5">
+                                        No approved leaves found.
+                                    </td>
+                                </tr>
+
+                            ) : (
+
+                                leaveCalendar.map((leave, index) => (
+
+                                    <tr key={index}>
+
+                                        <td>{leave.employeeName}</td>
+
+                                        <td>{leave.leaveType}</td>
+
+                                        <td>{leave.startDate}</td>
+
+                                        <td>{leave.endDate}</td>
+
+                                        <td>
+
+                                            <span
+                                                className={`status ${leave.status.toLowerCase()}`}
+                                            >
+                                                {leave.status}
+                                            </span>
+
+                                        </td>
+
+                                    </tr>
+
+                                ))
+
+                            )}
+
+                        </tbody>
+
+                    </table>
+
+                )}
 
             </div>
 
         </DashboardLayout>
 
     );
-
 }
 
 export default TeamCalendar;

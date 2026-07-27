@@ -1,135 +1,156 @@
+import { useEffect, useState } from "react";
 import DashboardLayout from "../../layouts/DashboardLayout";
+import {
+  getPendingLeaves,
+  approveLeave,
+  rejectLeave,
+} from "../../services/managerService";
 import "./Approvals.css";
 
 const Approvals = () => {
+  const [requests, setRequests] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-    const requests = [
+  // Load pending requests
+  const fetchPendingLeaves = async () => {
+    try {
+      const data = await getPendingLeaves();
+      setRequests(data);
+    } catch (error) {
+      console.error(error);
+      alert("Unable to load pending leave requests.");
+    } finally {
+      setLoading(false);
+    }
+  };
 
-        {
-            id: 1,
-            employee: "Rahul Sharma",
-            leaveType: "Casual",
-            from: "10 Jul 2026",
-            to: "12 Jul 2026",
-            days: 2,
-            reason: "Family Function",
-            status: "Pending"
-        },
+  useEffect(() => {
+    fetchPendingLeaves();
+  }, []);
 
-        {
-            id: 2,
-            employee: "Anjali Singh",
-            leaveType: "Sick",
-            from: "15 Jul 2026",
-            to: "15 Jul 2026",
-            days: 1,
-            reason: "Medical Appointment",
-            status: "Pending"
-        },
+  // Approve Leave
+  const handleApprove = async (requestId) => {
+    const remarks =
+      window.prompt("Enter approval remarks:", "Approved by Manager");
 
-        {
-            id: 3,
-            employee: "Vikas Kumar",
-            leaveType: "Annual",
-            from: "20 Jul 2026",
-            to: "22 Jul 2026",
-            days: 3,
-            reason: "Vacation",
-            status: "Pending"
-        }
+    if (remarks === null) return;
 
-    ];
-    const handleApprove = (employee) => {
-        alert(`${employee}'s leave approved`);
-    };
+    try {
+      await approveLeave(requestId, remarks);
 
-    const handleReject = (employee) => {
-        alert(`${employee}'s leave rejected`);
-    };
+      alert("Leave approved successfully.");
 
-    return (
-        <DashboardLayout>
-            <div className="approval-container">
+      fetchPendingLeaves();
+    } catch (error) {
+      console.error(error);
 
-                <h1>Leave Approvals</h1>
+      alert(
+        error.response?.data?.message ||
+          error.response?.data ||
+          "Unable to approve leave."
+      );
+    }
+  };
 
-                <table className="approval-table">
+  // Reject Leave
+  const handleReject = async (requestId) => {
+    const remarks =
+      window.prompt("Enter rejection remarks:", "Rejected by Manager");
 
-                    <thead>
+    if (remarks === null) return;
 
-                        <tr>
+    try {
+      await rejectLeave(requestId, remarks);
 
-                            <th>Employee</th>
-                            <th>Leave Type</th>
-                            <th>From</th>
-                            <th>To</th>
-                            <th>Days</th>
-                            <th>Reason</th>
-                            <th>Status</th>
-                            <th>Action</th>
+      alert("Leave rejected successfully.");
 
-                        </tr>
+      fetchPendingLeaves();
+    } catch (error) {
+      console.error(error);
 
-                    </thead>
+      alert(
+        error.response?.data?.message ||
+          error.response?.data ||
+          "Unable to reject leave."
+      );
+    }
+  };
 
-                    <tbody>
+  return (
+    <DashboardLayout>
+      <div className="approval-container">
+        <h1>Leave Approvals</h1>
 
-                        {requests.map((request) => (
+        {loading ? (
+          <p>Loading...</p>
+        ) : (
+          <table className="approval-table">
+            <thead>
+              <tr>
+                <th>Employee</th>
+                <th>Email</th>
+                <th>Leave Type</th>
+                <th>From</th>
+                <th>To</th>
+                <th>Days</th>
+                <th>Reason</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
 
-                            <tr key={request.id}>
+            <tbody>
+              {requests.length === 0 ? (
+                <tr>
+                  <td colSpan="9">No pending leave requests.</td>
+                </tr>
+              ) : (
+                requests.map((request) => (
+                  <tr key={request.requestId}>
+                    <td>{request.employeeName}</td>
 
-                                <td>{request.employee}</td>
+                    <td>{request.employeeEmail}</td>
 
-                                <td>{request.leaveType}</td>
+                    <td>{request.leaveType}</td>
 
-                                <td>{request.from}</td>
+                    <td>{request.startDate}</td>
 
-                                <td>{request.to}</td>
+                    <td>{request.endDate}</td>
 
-                                <td>{request.days}</td>
+                    <td>{request.noOfDays}</td>
 
-                                <td>{request.reason}</td>
+                    <td>{request.reason}</td>
 
-                                <td>
+                    <td>
+                      <span className="pending-status">
+                        {request.status}
+                      </span>
+                    </td>
 
-                                    <span className="pending-status">
-                                        {request.status}
-                                    </span>
+                    <td>
+                      <button
+                        className="approve-btn"
+                        onClick={() => handleApprove(request.requestId)}
+                      >
+                        Approve
+                      </button>
 
-                                </td>
-
-                                <td>
-
-                                    <button
-                                        className="approve-btn"
-                                        onClick={() => handleApprove(request.employee)}
-                                    >
-                                        Approve
-                                    </button>
-
-                                    <button
-                                        className="reject-btn"
-                                        onClick={() => handleReject(request.employee)}
-                                    >
-                                        Reject
-                                    </button>
-
-                                </td>
-
-                            </tr>
-
-                        ))}
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-        </DashboardLayout>
-
-    );
-
-}
+                      <button
+                        className="reject-btn"
+                        onClick={() => handleReject(request.requestId)}
+                      >
+                        Reject
+                      </button>
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        )}
+      </div>
+    </DashboardLayout>
+  );
+};
 
 export default Approvals;

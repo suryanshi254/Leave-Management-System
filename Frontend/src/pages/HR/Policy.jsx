@@ -1,182 +1,156 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import DashboardLayout from "../../layouts/DashboardLayout";
+import {
+  getLeavePolicy,
+  updateLeavePolicy,
+} from "../../services/leavePolicyService";
 import "./Policy.css";
 
-function Policy() {
+function LeavePolicy() {
+  const [loading, setLoading] = useState(true);
 
-    const [policy, setPolicy] = useState({
-        annualQuota: 10,
-        q1: 4,
-        q2: 2,
-        q3: 2,
-        q4: 2,
-        advanceLeave: "No",
-        expiry: "No",
-        minimumDays: 2
-    });
+  const [policy, setPolicy] = useState({
+    annualLeaves: 0,
+    quarter1Leaves: 0,
+    quarter2Leaves: 0,
+    quarter3Leaves: 0,
+    quarter4Leaves: 0,
+    halfDayAllowed: false,
+  });
 
-    const handleChange = (e) => {
+  const fetchPolicy = async () => {
+    try {
+      const data = await getLeavePolicy();
 
-        setPolicy({
+      setPolicy({
+        annualLeaves: data.annualLeaves,
+        quarter1Leaves: data.quarter1Leaves,
+        quarter2Leaves: data.quarter2Leaves,
+        quarter3Leaves: data.quarter3Leaves,
+        quarter4Leaves: data.quarter4Leaves,
+        halfDayAllowed: data.halfDayAllowed,
+      });
+    } catch (error) {
+      console.error(error);
+      alert("Unable to load leave policy.");
+    } finally {
+      setLoading(false);
+    }
+  };
 
-            ...policy,
+  useEffect(() => {
+    fetchPolicy();
+  }, []);
 
-            [e.target.name]: e.target.value
+  const handleSave = async () => {
+    try {
+      await updateLeavePolicy(policy);
 
-        });
+      alert("Leave Policy Updated Successfully.");
+    } catch (error) {
+      console.error(error);
+      alert(error.response?.data || "Unable to update policy.");
+    }
+  };
 
-    };
+  return (
+    <DashboardLayout>
+      <div className="policy-container">
 
-    const handleSubmit = (e) => {
+        <h1>Leave Policy</h1>
 
-        e.preventDefault();
+        {loading ? (
+          <p>Loading...</p>
+        ) : (
+          <div className="policy-form">
 
-        alert("Leave Policy Saved Successfully!");
+            <label>Annual Leaves</label>
+            <input
+              type="number"
+              value={policy.annualLeaves}
+              onChange={(e) =>
+                setPolicy({
+                  ...policy,
+                  annualLeaves: Number(e.target.value),
+                })
+              }
+            />
 
-        console.log(policy);
+            <label>Quarter 1 Leaves</label>
+            <input
+              type="number"
+              value={policy.quarter1Leaves}
+              onChange={(e) =>
+                setPolicy({
+                  ...policy,
+                  quarter1Leaves: Number(e.target.value),
+                })
+              }
+            />
 
-    };
+            <label>Quarter 2 Leaves</label>
+            <input
+              type="number"
+              value={policy.quarter2Leaves}
+              onChange={(e) =>
+                setPolicy({
+                  ...policy,
+                  quarter2Leaves: Number(e.target.value),
+                })
+              }
+            />
 
-    return (
+            <label>Quarter 3 Leaves</label>
+            <input
+              type="number"
+              value={policy.quarter3Leaves}
+              onChange={(e) =>
+                setPolicy({
+                  ...policy,
+                  quarter3Leaves: Number(e.target.value),
+                })
+              }
+            />
 
-        <DashboardLayout>
+            <label>Quarter 4 Leaves</label>
+            <input
+              type="number"
+              value={policy.quarter4Leaves}
+              onChange={(e) =>
+                setPolicy({
+                  ...policy,
+                  quarter4Leaves: Number(e.target.value),
+                })
+              }
+            />
 
-            <div className="policy-container">
+            <label>Half Day Allowed</label>
 
-                <h1>Leave Policy Configuration</h1>
+            <select
+              value={policy.halfDayAllowed ? "true" : "false"}
+              onChange={(e) =>
+                setPolicy({
+                  ...policy,
+                  halfDayAllowed: e.target.value === "true",
+                })
+              }
+            >
+              <option value="true">Yes</option>
+              <option value="false">No</option>
+            </select>
 
-                <form
-                    className="policy-form"
-                    onSubmit={handleSubmit}
-                >
+            <button
+              className="save-btn"
+              onClick={handleSave}
+            >
+              Save Policy
+            </button>
 
-                    <div className="form-group">
-
-                        <label>Annual Leave Quota</label>
-
-                        <input
-                            type="number"
-                            name="annualQuota"
-                            value={policy.annualQuota}
-                            onChange={handleChange}
-                        />
-
-                    </div>
-
-                    <div className="quarter-grid">
-
-                        <div className="form-group">
-
-                            <label>Quarter 1</label>
-
-                            <input
-                                type="number"
-                                name="q1"
-                                value={policy.q1}
-                                onChange={handleChange}
-                            />
-
-                        </div>
-
-                        <div className="form-group">
-
-                            <label>Quarter 2</label>
-
-                            <input
-                                type="number"
-                                name="q2"
-                                value={policy.q2}
-                                onChange={handleChange}
-                            />
-
-                        </div>
-
-                        <div className="form-group">
-
-                            <label>Quarter 3</label>
-
-                            <input
-                                type="number"
-                                name="q3"
-                                value={policy.q3}
-                                onChange={handleChange}
-                            />
-
-                        </div>
-
-                        <div className="form-group">
-
-                            <label>Quarter 4</label>
-
-                            <input
-                                type="number"
-                                name="q4"
-                                value={policy.q4}
-                                onChange={handleChange}
-                            />
-
-                        </div>
-
-                    </div>
-
-                    <div className="form-group">
-
-                        <label>Advance Leave Allowed</label>
-
-                        <select
-                            name="advanceLeave"
-                            value={policy.advanceLeave}
-                            onChange={handleChange}
-                        >
-                            <option>Yes</option>
-                            <option>No</option>
-                        </select>
-
-                    </div>
-
-                    <div className="form-group">
-
-                        <label>Quarter-wise Expiry</label>
-
-                        <select
-                            name="expiry"
-                            value={policy.expiry}
-                            onChange={handleChange}
-                        >
-                            <option>Yes</option>
-                            <option>No</option>
-                        </select>
-
-                    </div>
-
-                    <div className="form-group">
-
-                        <label>Minimum Days Before Applying</label>
-
-                        <input
-                            type="number"
-                            name="minimumDays"
-                            value={policy.minimumDays}
-                            onChange={handleChange}
-                        />
-
-                    </div>
-
-                    <button
-                        type="submit"
-                        className="save-btn"
-                    >
-                        Save Policy
-                    </button>
-
-                </form>
-
-            </div>
-
-        </DashboardLayout>
-
-    );
-
+          </div>
+        )}
+      </div>
+    </DashboardLayout>
+  );
 }
 
-export default Policy;
+export default LeavePolicy;

@@ -1,118 +1,103 @@
+import { useEffect, useState } from "react";
 import DashboardLayout from "../../layouts/DashboardLayout";
+import { getReport } from "../../services/reportService";
 import "./Reports.css";
 
 function Reports() {
 
-  const reportData = [
-    {
-      id: 1,
-      employee: "Rahul Sharma",
-      department: "Engineering",
-      leavesTaken: 6,
-      balance: 4,
-    },
-    {
-      id: 2,
-      employee: "Anjali Singh",
-      department: "HR",
-      leavesTaken: 4,
-      balance: 6,
-    },
-    {
-      id: 3,
-      employee: "Vikas Kumar",
-      department: "Finance",
-      leavesTaken: 8,
-      balance: 2,
-    },
-  ];
+    const [report, setReport] = useState(null);
+    const [loading, setLoading] = useState(true);
 
-  return (
-    <DashboardLayout>
+    const fetchReport = async () => {
+        try {
 
-      <div className="reports-container">
+            const data = await getReport();
 
-        <h1>Leave Reports</h1>
+            setReport(data);
 
-        <div className="summary-cards">
+        } catch (error) {
 
-          <div className="summary-card">
-            <h3>Total Employees</h3>
-            <p>120</p>
-          </div>
+            console.error(error);
 
-          <div className="summary-card">
-            <h3>Total Leaves Taken</h3>
-            <p>346</p>
-          </div>
+            alert("Unable to load report.");
 
-          <div className="summary-card">
-            <h3>Pending Requests</h3>
-            <p>18</p>
-          </div>
+        } finally {
 
-        </div>
+            setLoading(false);
 
-        <div className="filter-section">
+        }
+    };
 
-          <select>
-            <option>All Departments</option>
-            <option>Engineering</option>
-            <option>HR</option>
-            <option>Finance</option>
-          </select>
+    useEffect(() => {
+        fetchReport();
+    }, []);
 
-          <select>
-            <option>Current Quarter</option>
-            <option>Q1</option>
-            <option>Q2</option>
-            <option>Q3</option>
-            <option>Q4</option>
-          </select>
+    if (loading) {
+        return (
+            <DashboardLayout>
+                <h2>Loading...</h2>
+            </DashboardLayout>
+        );
+    }
 
-          <button>Generate Report</button>
+    return (
 
-        </div>
+        <DashboardLayout>
 
-        <table className="report-table">
+            <div className="reports-container">
 
-          <thead>
+                <h1>Reports Dashboard</h1>
 
-            <tr>
-              <th>Employee</th>
-              <th>Department</th>
-              <th>Leaves Taken</th>
-              <th>Balance</th>
-            </tr>
+                <div className="report-grid">
 
-          </thead>
+                    <div className="card">
+                        <h3>Total Employees</h3>
+                        <h2>{report.totalEmployees}</h2>
+                    </div>
 
-          <tbody>
+                    <div className="card">
+                        <h3>Active Employees</h3>
+                        <h2>{report.activeEmployees}</h2>
+                    </div>
 
-            {reportData.map((item) => (
+                    <div className="card">
+                        <h3>Inactive Employees</h3>
+                        <h2>{report.inactiveEmployees}</h2>
+                    </div>
 
-              <tr key={item.id}>
+                    <div className="card">
+                        <h3>Pending Requests</h3>
+                        <h2>{report.pendingRequests}</h2>
+                    </div>
 
-                <td>{item.employee}</td>
+                    <div className="card">
+                        <h3>Approved Requests</h3>
+                        <h2>{report.approvedRequests}</h2>
+                    </div>
 
-                <td>{item.department}</td>
+                    <div className="card">
+                        <h3>Rejected Requests</h3>
+                        <h2>{report.rejectedRequests}</h2>
+                    </div>
 
-                <td>{item.leavesTaken}</td>
+                    <div className="card">
+                        <h3>Total Holidays</h3>
+                        <h2>{report.totalHolidays}</h2>
+                    </div>
 
-                <td>{item.balance}</td>
+                    <div className="card">
+                        <h3>Annual Leaves</h3>
+                        <h2>{report.annualLeaves}</h2>
+                    </div>
 
-              </tr>
+                </div>
 
-            ))}
+            </div>
 
-          </tbody>
+        </DashboardLayout>
 
-        </table>
+    );
 
-      </div>
-
-    </DashboardLayout>
-  );
 }
 
 export default Reports;

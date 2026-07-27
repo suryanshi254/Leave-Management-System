@@ -1,10 +1,38 @@
+import { useEffect, useState } from "react";
 
 import DashboardLayout from "../../layouts/DashboardLayout";
 import StatCard from "../../components/StatCard";
+import { getMyLeaves } from "../../services/employeeService";
 
 import "./Dashboard.css";
 
 function EmployeeDashboard() {
+  const [leaves, setLeaves] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchLeaves = async () => {
+      try {
+        const data = await getMyLeaves();
+        setLeaves(data);
+      } catch (error) {
+        console.error("Error fetching leave requests:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchLeaves();
+  }, []);
+
+  const pendingCount = leaves.filter(
+    (leave) => leave.status === "Pending"
+  ).length;
+
+  const approvedCount = leaves.filter(
+    (leave) => leave.status === "Approved"
+  ).length;
+
   return (
     <DashboardLayout>
       <h1 className="dashboard-title">
@@ -12,54 +40,59 @@ function EmployeeDashboard() {
       </h1>
 
       <p className="dashboard-subtitle">
-        Welcome, Suryanshi
+        Welcome, {localStorage.getItem("name")}
       </p>
 
       <div className="cards">
         <StatCard
           title="Leave Balance"
-          value="6 Days"
+          value="--"
         />
 
         <StatCard
           title="Pending Requests"
-          value="2"
+          value={pendingCount}
         />
 
         <StatCard
           title="Approved Leaves"
-          value="5"
+          value={approvedCount}
         />
       </div>
 
       <h2>Recent Leave Requests</h2>
 
-      <table className="leave-table">
-        <thead>
-          <tr>
-            <th>Date</th>
-            <th>Leave Type</th>
-            <th>Days</th>
-            <th>Status</th>
-          </tr>
-        </thead>
+      {loading ? (
+        <p>Loading...</p>
+      ) : (
+        <table className="leave-table">
+          <thead>
+            <tr>
+              <th>Start Date</th>
+              <th>Leave Type</th>
+              <th>Days</th>
+              <th>Status</th>
+            </tr>
+          </thead>
 
-        <tbody>
-          <tr>
-            <td>2 Jul</td>
-            <td>Casual</td>
-            <td>2</td>
-            <td>Approved</td>
-          </tr>
-
-          <tr>
-            <td>8 Jul</td>
-            <td>Sick</td>
-            <td>1</td>
-            <td>Pending</td>
-          </tr>
-        </tbody>
-      </table>
+          <tbody>
+            {leaves.length === 0 ? (
+              <tr>
+                <td colSpan="4">No leave requests found.</td>
+              </tr>
+            ) : (
+              leaves.map((leave) => (
+                <tr key={leave.requestId}>
+                  <td>{leave.startDate}</td>
+                  <td>{leave.leaveType}</td>
+                  <td>{leave.noOfDays}</td>
+                  <td>{leave.status}</td>
+                </tr>
+              ))
+            )}
+          </tbody>
+        </table>
+      )}
 
       <button className="apply-btn">
         Apply Leave

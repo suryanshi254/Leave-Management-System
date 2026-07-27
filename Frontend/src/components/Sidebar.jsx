@@ -2,48 +2,116 @@ import "./Sidebar.css";
 import { Link } from "react-router-dom";
 
 function Sidebar() {
-  return (
-    <div className="sidebar">
 
-      <h2 className="sidebar-title">LMS</h2>
+    // Read logged-in user's role
+    const role = localStorage.getItem("role");
 
-      <Link to="/employee/dashboard" className="menu-item">
-        Dashboard
-      </Link>
+    return (
 
-      <Link to="/employee/apply-leave" className="menu-item">
-        Apply Leave
-      </Link>
+        <div className="sidebar">
 
-      <Link to="/employee/leave-history" className="menu-item">
-        Leave History
-      </Link>
+            <h2 className="sidebar-title">LMS</h2>
 
-      <Link to="/manager/team-calendar" className="menu-item">
-        Team Calendar
-      </Link>
-      <Link to="/manager/approvals" className="menu-item">
-      Approvals
-      </Link>
+            {/* ================= EMPLOYEE ================= */}
 
-      <Link to="/hr/reports" className="menu-item">
-        Reports
-      </Link>
+            {role === "Employee" && (
+                <>
+                    <Link
+                        to="/employee/dashboard"
+                        className="menu-item"
+                    >
+                        Dashboard
+                    </Link>
 
-      <Link to="/hr/users" className="menu-item">
-        Users
-      </Link>
+                    <Link
+                        to="/employee/apply-leave"
+                        className="menu-item"
+                    >
+                        Apply Leave
+                    </Link>
 
-      <Link to="/hr/policy" className="menu-item">
-        Leave Policy
-      </Link>
+                    <Link
+                        to="/employee/leave-history"
+                        className="menu-item"
+                    >
+                        Leave History
+                    </Link>
+                </>
+            )}
 
-      <Link to="/" className="menu-item logout">
-        Logout
-      </Link>
+            {/* ================= MANAGER ================= */}
 
-    </div>
-  );
+            {role === "Manager" && (
+                <>
+                    <Link
+                        to="/manager/dashboard"
+                        className="menu-item"
+                    >
+                        Dashboard
+                    </Link>
+
+                    <Link
+                        to="/manager/team-calendar"
+                        className="menu-item"
+                    >
+                        Team Calendar
+                    </Link>
+
+                    <Link
+                        to="/manager/approvals"
+                        className="menu-item"
+                    >
+                        Approvals
+                    </Link>
+                </>
+            )}
+
+            {/* ================= HR ================= */}
+
+            {role === "HR" && (
+                <>
+                    <Link
+                        to="/hr/dashboard"
+                        className="menu-item"
+                    >
+                        Dashboard
+                    </Link>
+
+                    <Link
+                        to="/hr/users"
+                        className="menu-item"
+                    >
+                        Users
+                    </Link>
+                    <Link to="/hr/holidays" 
+                    className="menu-item">
+  Holidays
+</Link>
+                    <Link
+                        to="/hr/reports"
+                        className="menu-item"
+                    >
+                        Reports
+                    </Link>
+
+                    <Link
+                        to="/hr/leave-balances"
+                        className="menu-item"
+                    >
+                          Leave Balances
+                    </Link>
+                    <Link
+                        to="/hr/policy"
+                        className="menu-item"
+                    >
+                        Leave Policy
+                    </Link>
+                </>
+            )}
+
+        </div>
+
+    );
 }
 
 export default Sidebar;

@@ -1,0 +1,42 @@
+.balances-container{
+    padding:20px;
+}
+
+.balances-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.unlock-buttons{
+    display:flex;
+    gap:10px;
+}
+
+.unlock-buttons button{
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:10px 15px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.balances-table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+}
+
+.balances-table th,
+.balances-table td{
+    border:1px solid #ddd;
+    padding:12px;
+    text-align:center;
+}
+
+.balances-table th{
+    background:#2563eb;
+    color:white;
+}

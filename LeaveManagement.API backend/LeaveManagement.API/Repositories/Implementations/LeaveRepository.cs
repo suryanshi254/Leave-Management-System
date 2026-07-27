@@ -44,5 +44,13 @@ namespace LeaveManagement.API.Repositories
 
             return leaveRequest;
         }
+
+        // NEW METHOD
+        public async Task<List<LeaveType>> GetLeaveTypesAsync()
+        {
+            return await dbContext.LeaveTypes
+                .OrderBy(lt => lt.Name)
+                .ToListAsync();
+        }
     }
 }

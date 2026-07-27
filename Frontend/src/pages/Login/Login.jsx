@@ -1,3 +1,4 @@
+import { login } from "../../services/authService";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Login.css";
@@ -6,10 +7,9 @@ function Login() {
   const navigate = useNavigate();
 
   const [loginData, setLoginData] = useState({
-    email: "",
-    password: "",
-    role: "Employee",
-  });
+  email: "",
+  password: "",
+});
 
   const handleChange = (e) => {
     setLoginData({
@@ -18,17 +18,31 @@ function Login() {
     });
   };
 
-  const handleLogin = (e) => {
-    e.preventDefault();
+  const handleLogin = async (e) => {
+  e.preventDefault();
 
-    if (loginData.role === "Employee") {
+  try {
+    const response = await login(
+      loginData.email,
+      loginData.password
+    );
+
+    localStorage.setItem("token", response.jwtToken);
+    localStorage.setItem("role", response.role);
+    localStorage.setItem("name", response.name);
+
+    if (response.role === "Employee") {
       navigate("/employee/dashboard");
-    } else if (loginData.role === "Manager") {
+    } else if (response.role === "Manager") {
       navigate("/manager/dashboard");
     } else {
       navigate("/hr/dashboard");
     }
-  };
+  } catch (error) {
+    console.error(error);
+    alert("Invalid email or password");
+  }
+};
 
   return (
     <div className="login-container">
@@ -63,20 +77,6 @@ function Login() {
               value={loginData.password}
               onChange={handleChange}
             />
-          </div>
-
-          <div className="input-group">
-            <label>Role</label>
-
-            <select
-              name="role"
-              value={loginData.role}
-              onChange={handleChange}
-            >
-              <option>Employee</option>
-              <option>Manager</option>
-              <option>HR</option>
-            </select>
           </div>
 
           <button type="submit">
