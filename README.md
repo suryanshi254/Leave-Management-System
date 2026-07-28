@@ -283,16 +283,6 @@ This project demonstrates practical implementation of
 
 ---
 
-## Author
-
 **Suryanshi Singh**
 
-B.Tech Computer Science Engineering
 
-VIT Chennai
-
-GitHub: https://github.com/Suryanshi254
-
-LinkedIn: *(Add your LinkedIn profile)*
-
----
