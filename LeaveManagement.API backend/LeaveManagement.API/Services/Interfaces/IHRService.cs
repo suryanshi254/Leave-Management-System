@@ -14,11 +14,19 @@ namespace LeaveManagement.API.Services.Interfaces
         Task<List<HolidayDto>> GetAllHolidaysAsync();
         Task<HolidayDto> AddHolidayAsync(AddHolidayDto dto);
         Task<bool> DeleteHolidayAsync(Guid holidayId);
+
         // Leave Policy
         Task<LeavePolicyDto?> GetLeavePolicyAsync();
         Task<LeavePolicyDto> UpdateLeavePolicyAsync(UpdateLeavePolicyDto dto);
+
+        // Reports
         Task<ReportDto> GetReportAsync();
+
+        // Leave Balance
         Task<List<LeaveBalanceDto>> GetAllLeaveBalancesAsync();
         Task UnlockQuarterAsync(int quarter);
+
+        // Dashboard
+        Task<List<LeaveRequestDto>> GetRecentLeaveRequestsAsync();
     }
 }

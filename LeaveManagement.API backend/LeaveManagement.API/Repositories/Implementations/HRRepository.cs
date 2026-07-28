@@ -200,5 +200,14 @@ namespace LeaveManagement.API.Repositories
 
             await dbContext.SaveChangesAsync();
         }
+        public async Task<List<LeaveRequest>> GetRecentLeaveRequestsAsync()
+        {
+            return await dbContext.LeaveRequests
+                .Include(l => l.User)
+                .Include(l => l.LeaveType)
+                .OrderByDescending(l => l.StartDate)
+                .Take(10)
+                .ToListAsync();
+        }
     }
 }

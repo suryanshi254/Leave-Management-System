@@ -21,28 +21,26 @@ namespace LeaveManagement.API.Repositories.Interfaces
         Task<HolidayCalendar?> DeleteHolidayAsync(Guid holidayId);
 
         // Leave Policy
-
         Task<LeavePolicy?> GetLeavePolicyAsync();
         Task<LeavePolicy> AddLeavePolicyAsync(LeavePolicy leavePolicy);
         Task<LeavePolicy?> UpdateLeavePolicyAsync(LeavePolicy leavePolicy);
+
+        // Dashboard / Reports
         Task<int> GetTotalEmployeesAsync();
-
         Task<int> GetActiveEmployeesAsync();
-
         Task<int> GetInactiveEmployeesAsync();
-
         Task<int> GetPendingRequestsAsync();
-
         Task<int> GetApprovedRequestsAsync();
-
         Task<int> GetRejectedRequestsAsync();
-
         Task<int> GetTotalHolidaysAsync();
-        Task<List<LeaveBalance>> GetAllLeaveBalancesAsync();
 
+        // NEW
+        Task<List<LeaveRequest>> GetRecentLeaveRequestsAsync();
+
+        // Leave Balance
+        Task<List<LeaveBalance>> GetAllLeaveBalancesAsync();
         Task<User?> GetUserAsync(Guid userId);
         Task<List<LeaveBalance>> GetAllLeaveBalancesForUnlockAsync();
-
         Task UpdateLeaveBalanceAsync(LeaveBalance leaveBalance);
     }
 }

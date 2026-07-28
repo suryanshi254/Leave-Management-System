@@ -1,140 +1,198 @@
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 import DashboardLayout from "../../layouts/DashboardLayout";
 import StatCard from "../../components/StatCard";
+
+import {
+  getEmployees,
+  getRecentLeaves,
+  getLeavePolicy,
+  getReports,
+} from "../../services/hrService";
+
 import "./Dashboard.css";
 
 function HRDashboard() {
+  const navigate = useNavigate();
 
-  const recentRequests = [
-    {
-      id: 1,
-      employee: "Rahul Sharma",
-      department: "Engineering",
-      type: "Casual",
-      status: "Pending"
-    },
-    {
-      id: 2,
-      employee: "Anjali Singh",
-      department: "HR",
-      type: "Sick",
-      status: "Approved"
-    },
-    {
-      id: 3,
-      employee: "Amit Kumar",
-      department: "Finance",
-      type: "Annual",
-      status: "Pending"
+  const [employees, setEmployees] = useState([]);
+  const [recentLeaves, setRecentLeaves] = useState([]);
+  const [leavePolicy, setLeavePolicy] = useState(null);
+  const [report, setReport] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    loadDashboard();
+  }, []);
+
+  const loadDashboard = async () => {
+    try {
+      const [
+        employeeData,
+        recentLeaveData,
+        leavePolicyData,
+        reportData,
+      ] = await Promise.all([
+        getEmployees(),
+        getRecentLeaves(),
+        getLeavePolicy(),
+        getReports(),
+      ]);
+
+      setEmployees(employeeData);
+      setRecentLeaves(recentLeaveData);
+      setLeavePolicy(leavePolicyData);
+      setReport(reportData);
+    } catch (error) {
+      console.error("Failed to load dashboard:", error);
+    } finally {
+      setLoading(false);
     }
-  ];
+  };
+
+  const managerCount = employees.filter(
+    (e) => e.role === "Manager"
+  ).length;
 
   return (
     <DashboardLayout>
-
       <h1 className="dashboard-title">
         HR Dashboard
       </h1>
 
       <p className="dashboard-subtitle">
-        Welcome, HR
+        Welcome, {localStorage.getItem("name")}
       </p>
 
       <div className="cards">
-
         <StatCard
           title="Total Employees"
-          value="120"
+          value={employees.length}
         />
 
         <StatCard
           title="Managers"
-          value="15"
+          value={managerCount}
         />
 
         <StatCard
           title="Pending Requests"
-          value="8"
+          value={report?.pendingRequests ?? 0}
         />
 
         <StatCard
           title="Leave Policies"
-          value="3"
+          value={leavePolicy ? 1 : 0}
         />
-
       </div>
 
       <div className="dashboard-grid">
-
         <div className="quick-actions">
-
           <h2>Quick Actions</h2>
 
-          <button>Add Employee</button>
+          <button
+            onClick={() => navigate("/hr/users")}
+          >
+            Add Employee
+          </button>
 
-          <button>Manage Users</button>
+          <button
+            onClick={() => navigate("/hr/users")}
+          >
+            Manage Users
+          </button>
 
-          <button>Leave Policy</button>
+          <button
+            onClick={() => navigate("/hr/policy")}
+          >
+            Leave Policy
+          </button>
 
-          <button>Generate Report</button>
-
+          <button
+            onClick={() => navigate("/hr/reports")}
+          >
+            Generate Report
+          </button>
         </div>
 
         <div className="policy-summary">
-
           <h2>Current Leave Policy</h2>
 
-          <p><strong>Annual Leave:</strong> 10 Days</p>
+          {leavePolicy ? (
+            <>
+              <p>
+                <strong>Annual Leave:</strong>{" "}
+                {leavePolicy.annualLeaves} Days
+              </p>
 
-          <p><strong>Quarter Split:</strong> 4 - 2 - 2 - 2</p>
+              <p>
+                <strong>Quarter Split:</strong>{" "}
+                {leavePolicy.quarter1Leaves} -{" "}
+                {leavePolicy.quarter2Leaves} -{" "}
+                {leavePolicy.quarter3Leaves} -{" "}
+                {leavePolicy.quarter4Leaves}
+              </p>
 
-          <p><strong>Advance Leave:</strong> Disabled</p>
+              <p>
+                <strong>Half Day Allowed:</strong>{" "}
+                {leavePolicy.halfDayAllowed
+                  ? "Yes"
+                  : "No"}
+              </p>
 
-          <p><strong>Current Financial Year:</strong> 2026-27</p>
-
+              <p>
+                <strong>Status:</strong>{" "}
+                {leavePolicy.isActive
+                  ? "Active"
+                  : "Inactive"}
+              </p>
+            </>
+          ) : (
+            <p>No leave policy found.</p>
+          )}
         </div>
-
       </div>
 
       <h2 style={{ marginTop: "40px" }}>
         Recent Leave Requests
       </h2>
 
-      <table className="hr-table">
-
-        <thead>
-
-          <tr>
-            <th>Employee</th>
-            <th>Department</th>
-            <th>Leave Type</th>
-            <th>Status</th>
-          </tr>
-
-        </thead>
-
-        <tbody>
-
-          {recentRequests.map((request) => (
-
-            <tr key={request.id}>
-
-              <td>{request.employee}</td>
-
-              <td>{request.department}</td>
-
-              <td>{request.type}</td>
-
-              <td>{request.status}</td>
-
+      {loading ? (
+        <p>Loading...</p>
+      ) : (
+        <table className="hr-table">
+          <thead>
+            <tr>
+              <th>Employee</th>
+              <th>Leave Type</th>
+              <th>Start Date</th>
+              <th>Days</th>
+              <th>Status</th>
             </tr>
+          </thead>
 
-          ))}
-
-        </tbody>
-
-      </table>
-
+          <tbody>
+            {recentLeaves.length === 0 ? (
+              <tr>
+                <td colSpan="5">
+                  No leave requests found.
+                </td>
+              </tr>
+            ) : (
+              recentLeaves.map((leave) => (
+                <tr key={leave.requestId}>
+                  <td>{leave.employeeName}</td>
+                  <td>{leave.leaveType}</td>
+                  <td>{leave.startDate}</td>
+                  <td>{leave.noOfDays}</td>
+                  <td>{leave.status}</td>
+                </tr>
+              ))
+            )}
+          </tbody>
+        </table>
+      )}
     </DashboardLayout>
   );
 }

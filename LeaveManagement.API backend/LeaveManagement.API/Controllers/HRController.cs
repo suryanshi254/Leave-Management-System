@@ -140,5 +140,12 @@ namespace LeaveManagement.API.Controllers
 
             return Ok($"Quarter {quarter} unlocked successfully.");
         }
+        [HttpGet("RecentLeaves")]
+        public async Task<IActionResult> GetRecentLeaves()
+        {
+            var recentLeaves = await hrService.GetRecentLeaveRequestsAsync();
+
+            return Ok(recentLeaves);
+        }
     }
 }

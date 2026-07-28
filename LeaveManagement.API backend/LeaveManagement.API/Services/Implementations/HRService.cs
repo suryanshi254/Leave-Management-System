@@ -300,5 +300,25 @@ namespace LeaveManagement.API.Services.Implementations
                 await hrRepository.UpdateLeaveBalanceAsync(balance);
             }
         }
+        public async Task<List<LeaveRequestDto>> GetRecentLeaveRequestsAsync()
+        {
+            var leaveRequests = await hrRepository.GetRecentLeaveRequestsAsync();
+
+            return leaveRequests.Select(lr => new LeaveRequestDto
+            {
+                RequestId = lr.RequestId,
+                UserId = lr.UserId,
+                EmployeeName = lr.User.Name,
+                EmployeeEmail = lr.User.Email,
+                LeaveTypeId = lr.LeaveTypeId,
+                LeaveType = lr.LeaveType.Name,
+                StartDate = lr.StartDate,
+                EndDate = lr.EndDate,
+                NoOfDays = lr.NoOfDays,
+                DayType = lr.DayType,
+                Reason = lr.Reason,
+                Status = lr.Status
+            }).ToList();
+        }
     }
 }

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-
+import { useNavigate } from "react-router-dom";
 import DashboardLayout from "../../layouts/DashboardLayout";
 import StatCard from "../../components/StatCard";
 import { getMyLeaves } from "../../services/employeeService";
@@ -9,6 +9,9 @@ import "./Dashboard.css";
 function EmployeeDashboard() {
   const [leaves, setLeaves] = useState([]);
   const [loading, setLoading] = useState(true);
+
+  // Navigation hook
+  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchLeaves = async () => {
@@ -94,7 +97,10 @@ function EmployeeDashboard() {
         </table>
       )}
 
-      <button className="apply-btn">
+      <button
+        className="apply-btn"
+        onClick={() => navigate("/employee/apply-leave")}
+      >
         Apply Leave
       </button>
     </DashboardLayout>

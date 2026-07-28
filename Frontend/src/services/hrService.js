@@ -7,6 +7,10 @@ const ROLE_IDS = {
   Manager: "C886AADD-136B-4390-A854-E4A543ACAA73",
 };
 
+// =======================
+// Employee
+// =======================
+
 // Get Employees
 export const getEmployees = async () => {
   const response = await api.get("/HR/Employees");
@@ -39,5 +43,27 @@ export const updateEmployee = async (id, employee) => {
 // Delete Employee
 export const deleteEmployee = async (id) => {
   const response = await api.delete(`/HR/Employees/${id}`);
+  return response.data;
+};
+
+// =======================
+// Dashboard
+// =======================
+
+// Recent Leave Requests
+export const getRecentLeaves = async () => {
+  const response = await api.get("/HR/RecentLeaves");
+  return response.data;
+};
+
+// Leave Policy
+export const getLeavePolicy = async () => {
+  const response = await api.get("/HR/LeavePolicy");
+  return response.data;
+};
+
+// Reports
+export const getReports = async () => {
+  const response = await api.get("/HR/Reports");
   return response.data;
 };

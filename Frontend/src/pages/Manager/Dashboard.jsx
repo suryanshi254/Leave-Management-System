@@ -1,116 +1,138 @@
+import { useEffect, useState } from "react";
 import DashboardLayout from "../../layouts/DashboardLayout";
 import StatCard from "../../components/StatCard";
+import {
+  getPendingLeaves,
+  approveLeave,
+  rejectLeave,
+} from "../../services/managerService";
+
 import "./Dashboard.css";
 
 function ManagerDashboard() {
+  const [pendingRequests, setPendingRequests] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-  const pendingRequests = [
-    {
-      id: 1,
-      employee: "Rahul Sharma",
-      leaveType: "Casual",
-      days: 2,
-      status: "Pending"
-    },
-    {
-      id: 2,
-      employee: "Anjali Singh",
-      leaveType: "Sick",
-      days: 1,
-      status: "Pending"
-    },
-    {
-      id: 3,
-      employee: "Amit Kumar",
-      leaveType: "Annual",
-      days: 3,
-      status: "Pending"
+  const fetchPendingLeaves = async () => {
+    try {
+      const data = await getPendingLeaves();
+      setPendingRequests(data);
+    } catch (error) {
+      console.error("Error fetching pending leaves:", error);
+    } finally {
+      setLoading(false);
     }
-  ];
+  };
+
+  useEffect(() => {
+    fetchPendingLeaves();
+  }, []);
+
+  const handleApprove = async (requestId) => {
+    try {
+      await approveLeave(requestId, "Approved by Manager");
+      alert("Leave Approved Successfully!");
+      fetchPendingLeaves();
+    } catch (error) {
+      console.error(error);
+      alert("Failed to approve leave.");
+    }
+  };
+
+  const handleReject = async (requestId) => {
+    try {
+      await rejectLeave(requestId, "Rejected by Manager");
+      alert("Leave Rejected Successfully!");
+      fetchPendingLeaves();
+    } catch (error) {
+      console.error(error);
+      alert("Failed to reject leave.");
+    }
+  };
 
   return (
-
     <DashboardLayout>
-
       <h1 className="dashboard-title">
         Manager Dashboard
       </h1>
 
       <p className="dashboard-subtitle">
-        Welcome Manager 👋
+        Welcome, {localStorage.getItem("name")}
       </p>
 
       <div className="cards">
-
         <StatCard
           title="Pending Approvals"
-          value="3"
+          value={pendingRequests.length}
         />
 
         <StatCard
           title="Team Members"
-          value="12"
+          value="--"
         />
 
         <StatCard
           title="Employees On Leave"
-          value="2"
+          value="--"
         />
-
       </div>
 
       <h2>Pending Leave Requests</h2>
 
-      <table className="manager-table">
-
-        <thead>
-
-          <tr>
-            <th>Employee</th>
-            <th>Leave Type</th>
-            <th>Days</th>
-            <th>Status</th>
-            <th>Action</th>
-          </tr>
-
-        </thead>
-
-        <tbody>
-
-          {pendingRequests.map((request) => (
-
-            <tr key={request.id}>
-
-              <td>{request.employee}</td>
-
-              <td>{request.leaveType}</td>
-
-              <td>{request.days}</td>
-
-              <td>{request.status}</td>
-
-              <td>
-
-                <button className="approve-btn">
-                  Approve
-                </button>
-
-                <button className="reject-btn">
-                  Reject
-                </button>
-
-              </td>
-
+      {loading ? (
+        <p>Loading...</p>
+      ) : (
+        <table className="manager-table">
+          <thead>
+            <tr>
+              <th>Employee</th>
+              <th>Leave Type</th>
+              <th>Days</th>
+              <th>Status</th>
+              <th>Action</th>
             </tr>
+          </thead>
 
-          ))}
+          <tbody>
+            {pendingRequests.length === 0 ? (
+              <tr>
+                <td colSpan="5">
+                  No Pending Leave Requests
+                </td>
+              </tr>
+            ) : (
+              pendingRequests.map((request) => (
+                <tr key={request.requestId}>
+                  <td>{request.employeeName}</td>
+                  <td>{request.leaveType}</td>
+                  <td>{request.noOfDays}</td>
+                  <td>{request.status}</td>
+                  <td>
+                    <button
+                      className="approve-btn"
+                      onClick={() =>
+                        handleApprove(request.requestId)
+                      }
+                    >
+                      Approve
+                    </button>
 
-        </tbody>
-
-      </table>
-
+                    <button
+                      className="reject-btn"
+                      onClick={() =>
+                        handleReject(request.requestId)
+                      }
+                    >
+                      Reject
+                    </button>
+                  </td>
+                </tr>
+              ))
+            )}
+          </tbody>
+        </table>
+      )}
     </DashboardLayout>
-
   );
 }
 
